@@ -2,6 +2,8 @@
 
 {% block content %}
 <media-viewer src="{{ stream_path }}" auto-height="true" subtitles="{{ subtitles }}"></media-viewer>
+
+<debug-logger></debug-logger>
 <script src="/static/js/nui.js" type="module"></script>
 
 {% endblock %}
