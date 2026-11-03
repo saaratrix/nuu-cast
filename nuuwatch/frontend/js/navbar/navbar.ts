@@ -155,10 +155,6 @@ function initSearchBar(searchBar: SearchBar) {
       return;
     }
     _currentSearch = searchValue;
-    // If backspace etc no need to make a new search query.
-    if (isDelete) {
-      return;
-    }
 
     fetch(`/anime/search/${encodeURIComponent(searchValue)}`).then(response => {
       if (_currentSearch !== searchValue) {
@@ -166,17 +162,17 @@ function initSearchBar(searchBar: SearchBar) {
       }
       return response.json();
     }).then((json: string | null) => {
-      if (!json) {
         searchBar.clearSearchResult();
+      if (!json) {
         return;
       }
       const items = JSON.parse(json) as AniListAnime[];
       if (items.length === 0) {
-        searchBar.clearSearchResult();
         return;
       }
 
-      const elements = items.map(item => {
+      const elements: HTMLAnchorElement[] = [];
+      for (let item of items) {
         const id = Number(item.id);
         const title = item.title.english || item.title.romaji;
         const hoverTitle = item.title.english ? item.title.romaji : '';
@@ -192,9 +188,8 @@ function initSearchBar(searchBar: SearchBar) {
 <img src="${imageUrl}" class="search-poster">
 <span>${escapeHtml(title)}</span>
 `;
-
-        return element;
-      });
+        elements.push(element);
+      }
 
       searchBar.addSearchResult(...elements);
       searchBar.showSearchResult();
