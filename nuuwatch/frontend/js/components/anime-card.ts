@@ -82,7 +82,7 @@ export class AnimeCard<ItemType = unknown> extends HTMLElement {
         </div>
         <div class="actions">
           <span class="action action-rating">♥</span>
-          <span class="action link" title="Goto MAL"><a href="">🔗</a></span>
+          <span class="action link" title="Goto MAL"><a href="" rel="noreferrer noopener">🔗</a></span>
           <span class="action edit-anime" title="Edit anime">✎⋮</span>
         </div>
       </div>

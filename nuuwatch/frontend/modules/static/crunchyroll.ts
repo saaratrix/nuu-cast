@@ -94,7 +94,7 @@ interface CrunchyrollModel {
     element.className = 'crunchyroll-link';
     if (url) {
       const escapedUrl = escapeHtml(url);
-      element.innerHTML = `<a href="${escapedUrl}">${keyword}</a>`
+      element.innerHTML = `<a href="${escapedUrl}" rel="noreferrer noopener">${keyword}</a>`
     } else {
       const searchLink = `https://www.crunchyroll.com/search?q=${encodeURI(keyword)}`;
       element.innerHTML = `<a href=${searchLink}>${keyword}</a>`;

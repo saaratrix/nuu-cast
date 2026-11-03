@@ -150,7 +150,7 @@ async function doOldLoading(id: number) {
   container.innerHTML = `
     <div class="anime-item-page">
       <header>
-        <h1><a href="${animeItem.parts.siteUrl}">${animeItem.titleEscaped}</a></h1>
+        <h1><a href="${animeItem.parts.siteUrl}" rel="noreferrer noopener">${animeItem.titleEscaped}</a></h1>
       </header>
       <section class="anime-info">
         <div>
