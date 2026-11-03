@@ -74,6 +74,16 @@ body.anime-page {
   }
 }
 
+.anime-page {
+  .media-list {
+    font-size: 1.15em;
+
+    ul {
+      margin-top: 0.25rem;
+    }
+  }
+}
+
 .continue-play-btn {
   width: 100%;
   margin-top: 0.5rem;

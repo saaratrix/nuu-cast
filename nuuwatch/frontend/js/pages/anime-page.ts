@@ -14,9 +14,9 @@ const useNewLoading = false;
 
 export async function loadAnimeViewPage(id: number) {
   if (useNewLoading || location.search.includes('new')) {
-    doNewDesignLoading(id);
+    void doNewDesignLoading(id);
   } else {
-    doOldLoading(id);
+    void doOldLoading(id);
   }
 }
 
@@ -225,7 +225,7 @@ async function updateMediaSection(item: AnimeItem, itemContainer: HTMLElement) {
   const spinner = section.querySelector<ProgressStatus>('progress-status');
   spinner?.setAttribute('active', '');
 
-  const files = await fetchMediaFiles(item, videosElement).then();
+  const files = await fetchMediaFiles(item, 'asc').then();
 
   spinner?.removeAttribute('active');
   // As the fetch can take a little while, maybe id changed.
@@ -248,7 +248,7 @@ async function updateMediaSection(item: AnimeItem, itemContainer: HTMLElement) {
   videosElement.appendChild(fragment);
 }
 
-async function fetchMediaFiles(item: AnimeItem, videosElement: HTMLElement) {
+async function fetchMediaFiles(item: AnimeItem, sortBy: 'asc' | 'desc' | undefined) {
   if (item.media) {
     return item.media;
   }
@@ -264,7 +264,15 @@ async function fetchMediaFiles(item: AnimeItem, videosElement: HTMLElement) {
     return [];
   }
   let files: string[] = await response.json();
-  files = files.filter(file => file.endsWith('.mp4'));
+  files = files.filter(file => file.endsWith('.mp4') || file.endsWith('.webm'));
+
+  // a -> z
+  if (sortBy === 'asc') {
+    files.sort();
+  // z -> a
+  } else if (sortBy === 'desc') {
+    files.sort((a, d) => d.localeCompare(a));
+  }
 
   item.media = files;
   return item.media;
