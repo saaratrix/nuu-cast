@@ -1,7 +1,14 @@
+import { MediaViewer } from './nui/media-viewer/media-viewer';
+
 document.addEventListener('DOMContentLoaded', () => {
   tryInitializeSubtitlesPicker();
 
   // tryInitializeKittyButton();
+
+  const mediaViewer = document.querySelector('media-viewer') as MediaViewer;
+  if (mediaViewer) {
+    void mediaViewer.changeSubtitles(0);
+  }
 });
 
 function tryInitializeSubtitlesPicker() {
