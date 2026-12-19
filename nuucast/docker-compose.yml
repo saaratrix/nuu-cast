@@ -10,4 +10,5 @@ services:
       - RUST_LOG=info
       - PROJECT_ROOT=/app/
       - MEDIA_ROOT=/media
+      - NUUWATCH_API_URL=${NUUWATCH_API_URL:-http://localhost:8080}
     restart: unless-stopped
