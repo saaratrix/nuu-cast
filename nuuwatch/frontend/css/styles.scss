@@ -36,6 +36,9 @@
     --rating-color-no-rating: var(--color-text-disabled);
     --rating-color-ok: #ff62e3;
     --rating-color-good: red;
+
+    --z-index-popover: #{variables.$z-index-popover};
+    --z-index-fullscreen: #{variables.$z-index-fullscreen};
 }
 
 * {

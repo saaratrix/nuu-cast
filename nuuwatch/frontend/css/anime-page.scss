@@ -1,6 +1,7 @@
 @use 'theme-colors';
 @use 'sass:math';
 @use 'sass:color';
+@use 'variables';
 
 $opacity-bg-link: 1;
 $opacity-left: 0.6;
@@ -27,7 +28,6 @@ body.anime-page {
   //background: url('../img/home.60.webp');
   //background-size: cover;
 }
-
 
 .anime-page .content {
   display: flex;
@@ -355,4 +355,8 @@ body.anime-page {
   border-radius: 0.4rem;
   border: 1px solid var(--color-border);
   box-shadow: var(--box-shadow-primary);
+}
+
+#nui-portal-root.subtitles {
+  z-index: variables.$z-index-popover;
 }

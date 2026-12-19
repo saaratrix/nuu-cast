@@ -4,11 +4,10 @@ import { loadModules } from '../module-handler.js';
 import { gotoRoute } from '../routing/router.js';
 import { openEditor } from '../item-editor.js';
 import { tryInitializeAnimeModel } from '../anime-model.js';
-import { nuucastBaseUrl } from '../constants.js';
-import { ProgressStatus } from '../nui/progress-status/progress-status.js';
 import { loadHTML } from '../routing/layout-loader.js';
-import { AniListAnime } from '../api/ani-list/ani-list-types.js';
+import type { AniListAnime } from '../api/ani-list/ani-list-types.js';
 import { createAnimeItemFromAniList } from '../anime-ani-list-item-utility.js';
+import { updateMediaSection } from '../media/media-fetching.js';
 
 const useNewLoading = false;
 
@@ -217,63 +216,4 @@ async function loadApiItem(id: number): Promise<AnimeItem<AniListAnime>> {
   const animeItem = createAnimeItemFromAniList(apiItem);
   appState.itemsById.set(id, animeItem);
   return animeItem;
-}
-
-async function updateMediaSection(item: AnimeItem, itemContainer: HTMLElement) {
-  const section = itemContainer.querySelector<HTMLElement>('.media')!;
-  const videosElement = section.querySelector<HTMLElement>('.media-videos')!;
-  const spinner = section.querySelector<ProgressStatus>('progress-status');
-  spinner?.setAttribute('active', '');
-
-  const files = await fetchMediaFiles(item, 'asc').then();
-
-  spinner?.removeAttribute('active');
-  // As the fetch can take a little while, maybe id changed.
-  if (appState.activeAnimeId !== item.id) {
-    return;
-  }
-
-  videosElement.innerHTML = '';
-  const fragment = document.createDocumentFragment();
-  const listElement = document.createElement('li');
-  listElement.className = 'media-list';
-
-  for (const file of files) {
-    const listItemElement = document.createElement('ul');
-    listItemElement.innerHTML = `<a href="${nuucastBaseUrl}/${encodeURI(file)}" class="media-link">${file}</a>`;
-    listElement.appendChild(listItemElement);
-  }
-
-  fragment.appendChild(listElement);
-  videosElement.appendChild(fragment);
-}
-
-async function fetchMediaFiles(item: AnimeItem, sortBy: 'asc' | 'desc' | undefined) {
-  if (item.media) {
-    return item.media;
-  }
-
-  const response = await fetch(`/media/files/${item.title}`, {
-    method: 'GET',
-    headers: {
-      "Content-Type": 'application/json',
-    }
-  });
-  if (!response.ok) {
-    console.log(`Failed to fetch media files for ${item.title}`);
-    return [];
-  }
-  let files: string[] = await response.json();
-  files = files.filter(file => file.endsWith('.mp4') || file.endsWith('.webm'));
-
-  // a -> z
-  if (sortBy === 'asc') {
-    files.sort();
-  // z -> a
-  } else if (sortBy === 'desc') {
-    files.sort((a, d) => d.localeCompare(a));
-  }
-
-  item.media = files;
-  return item.media;
 }

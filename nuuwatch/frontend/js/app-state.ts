@@ -16,7 +16,15 @@ export interface AnimeItemParts {
   synopsisHTML?: string
 }
 
+/**
+ * media:updated - When the media property is updated.
+ */
 export type AnimeItemEvents = 'anime:modelUpdated' | 'media:updated';
+
+export interface MediaFiles {
+  main: string;
+  related: string[];
+}
 
 export interface AnimeItem<T = unknown> {
   id: number,
@@ -29,7 +37,7 @@ export interface AnimeItem<T = unknown> {
   cardElement: AnimeCard<T>;
   eventHandler: EventHandler<AnimeItemEvents>
   model?: AnimeModel;
-  media?: string[];
+  media?: MediaFiles[];
 }
 
 // export type ItemsKey = MALAnime['type'];
