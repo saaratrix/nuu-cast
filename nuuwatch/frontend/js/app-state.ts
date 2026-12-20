@@ -89,6 +89,16 @@ export const addItem = (type: ItemsKey, item: AnimeItem<AniListAnime>) => {
   appState.items[type].push(item);
 }
 
+export const getCurrentAnimeItem = (): AnimeItem<AniListAnime> | null => {
+  const id = appState.activeAnimeId;
+  if (id === undefined) {
+    return null;
+  }
+
+  const item = appState.itemsById.get(id);
+  return item ? item : null;
+}
+
 export const updateMediaFiles = (animeItem: AnimeItem): void  => {
   animeItem.eventHandler.dispatchEvent('media:updated');
 }
