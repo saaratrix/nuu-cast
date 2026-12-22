@@ -100,5 +100,6 @@ export const getCurrentAnimeItem = (): AnimeItem<AniListAnime> | null => {
 }
 
 export const updateMediaFiles = (animeItem: AnimeItem): void  => {
+  // Eg anime-page's updateMediaSection listens to this.
   animeItem.eventHandler.dispatchEvent('media:updated');
 }

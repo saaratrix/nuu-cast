@@ -8,7 +8,6 @@ mod media;
 
 use tokio::fs::{create_dir_all};
 use std::path::{Path};
-use std::sync::Arc;
 use axum::{Router};
 use axum::routing::{get};
 use tower_http::services::ServeDir;

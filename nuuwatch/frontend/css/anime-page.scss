@@ -360,3 +360,17 @@ body.anime-page {
 #nui-portal-root.subtitles {
   z-index: variables.$z-index-popover;
 }
+
+
+.media-link {
+  cursor: pointer;
+}
+
+.media-link:hover {
+  background-color: rgba(0, 0, 0, 0.10);
+}
+
+// Old page stuff:
+.media-link:hover a {
+  color: var(--color-link-hover);
+}

@@ -28,7 +28,8 @@ export async function updateMediaSection(item: AnimeItem, itemContainer: HTMLEle
   for (const media of mediaItems) {
     const main = media.main;
     const listItemElement = document.createElement('ul');
-    listItemElement.innerHTML = `<a href="${nuucastBaseUrl}/${encodeURI(main)}" class="media-link">${main}</a>`;
+    listItemElement.className = 'media-link';
+    listItemElement.innerHTML = `<a href="${nuucastBaseUrl}/${encodeURI(main)}">${main}</a>`;
     listItemElement.addEventListener('click', (event: PointerEvent) => onMediaItemClicked(event, media), false);
     listElement.appendChild(listItemElement);
   }

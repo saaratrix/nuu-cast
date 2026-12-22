@@ -116,7 +116,7 @@ export class MediaItemViewer extends HTMLElement {
   }
 
   private onKeyUp = (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && !document.fullscreenEnabled) {
+    if (event.key === 'Escape' && !document.fullscreenElement) {
       this.dispatchEvent(new CustomEvent('close'));
     }
   }
