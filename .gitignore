@@ -22,6 +22,7 @@ target
 
 # ----------
 # nuucast
+nuucast/.env
 
 nuucast/media/*
 nuucast/temp_files/*
