@@ -7,6 +7,7 @@ use axum::response::sse::{Event};
 use nuufetch::fetch_item::{fetch_resource, FetchItem};
 use nuufetch::folder_utility::{try_delete_old_fetch};
 use tokio::sync::mpsc;
+use tokio::sync::mpsc::Sender;
 use tokio_stream::{Stream, StreamExt};
 use tokio_stream::wrappers::ReceiverStream;
 use crate::AppState;
@@ -37,9 +38,17 @@ pub async fn post_anime_fetch(
             let _ = message_tx.try_send(Ok(event));
         };
 
-        let files = fetch_resource(&item, &mut on_message).await.unwrap();
+        let files = match fetch_resource(&item, &mut on_message).await {
+            Ok(files) => files,
+            Err(e) => {
+                on_error(&e);
+                return Err(format!("Failure to fetch resources {e}"));
+            }
+        };
+
         if files.len() != 1 {
-            return Err("Too many files fetched.");
+            on_error("Too many files fetched.");
+            return Err("Too many files fetched.".to_string());
         }
         let file = files.get(0).unwrap();
 
@@ -53,7 +62,7 @@ pub async fn post_anime_fetch(
                 );
 
                 on_error(&error_message);
-                return Err("Failed to read fetched resource file");
+                return Err("Failed to read fetched resource file".to_string());
             }
         };
 

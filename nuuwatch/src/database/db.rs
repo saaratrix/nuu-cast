@@ -1,3 +1,4 @@
+use std::path::Path;
 use serde::Serialize;
 use sqlx::{FromRow, Pool, Sqlite};
 use sqlx::sqlite::SqlitePoolOptions;
@@ -33,13 +34,17 @@ pub enum Status {
 }
 
 pub async fn init_db() -> Result<Pool<Sqlite>, sqlx::Error> {
+    let existed = Path::new("data/app.db").exists();
+
+
+
     let db = SqlitePoolOptions::new()
         .max_connections(5)
         .connect("sqlite://data/app.db?mode=rwc")
         .await?;
 
-    println!("db connection established");
-    let success = sqlx::query(
+    println!("Establishing new db connection...");
+    sqlx::query(
         r#"
         CREATE TABLE IF NOT EXISTS anime (
             id INTEGER PRIMARY KEY,
@@ -61,7 +66,12 @@ pub async fn init_db() -> Result<Pool<Sqlite>, sqlx::Error> {
         .execute(&db)
         .await?;
 
-    println!("database created or already existing.");
+    if existed {
+        println!("Database already existed.");
+    } else {
+        println!("Created new database.");
+    }
+
 
     Ok(db)
 }

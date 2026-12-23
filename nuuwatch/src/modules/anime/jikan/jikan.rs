@@ -30,7 +30,7 @@ impl Jikan {
 }
 
 impl AnimeApi for Jikan {
-    async fn load_season(&self, page: u16, season: Season) -> Result<String, reqwest::Error> {
+    async fn load_season(&self, page: u16, _: Season) -> Result<String, reqwest::Error> {
         let args = vec![
             "seasons".to_string(),
             "now".to_string()
@@ -58,7 +58,7 @@ impl AnimeApi for Jikan {
         }).await
     }
 
-    async fn search_anime_simple(&self, search: &str) -> Result<String, reqwest::Error> {
+    async fn search_anime_simple(&self, _: &str) -> Result<String, reqwest::Error> {
         Ok("".to_string())
     }
     

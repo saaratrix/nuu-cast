@@ -91,7 +91,7 @@ impl AnimeApi for AniList {
 
             page += 1;
 
-            if (page > 5) {
+            if page > 5 {
                 break;
             }
         }

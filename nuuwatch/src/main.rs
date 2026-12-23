@@ -10,6 +10,7 @@ use tokio::fs::{create_dir_all};
 use std::path::{Path};
 use axum::{Router};
 use axum::routing::{get};
+use nuufetch::torrent_session_manager::start_background_librqbit_cleanup;
 use tower_http::services::ServeDir;
 use sqlx::{SqlitePool};
 use crate::data_utility::data_utility::DATA_ROOT;
@@ -33,6 +34,7 @@ async fn main() -> Result<(), sqlx::Error> {
     ensure_data_folders_existing().await;
 
     let db = init_db().await?;
+    start_background_librqbit_cleanup();
 
     let active_api = AnimeApiKind::AniList;
 

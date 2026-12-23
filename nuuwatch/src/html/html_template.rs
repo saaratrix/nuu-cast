@@ -1,5 +1,4 @@
 use askama::Template;
-use std::path::{Component, Path, PathBuf};
 
 use crate::data_utility::data_utility::{
     NUUCAST_API_URL,

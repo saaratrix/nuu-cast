@@ -1,4 +1,4 @@
-use crate::html::html_template::{get_anime_page_html, get_home_page_html};
+use crate::html::html_template::{get_home_page_html};
 use axum::{
     http::StatusCode,
     response::{

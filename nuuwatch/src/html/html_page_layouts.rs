@@ -13,7 +13,7 @@ pub fn get_html_routes() -> Router<AppState> {
     Router::new().merge(html_routes)
 }
 
-async fn get_html_layout(State(state): State<AppState>,
+async fn get_html_layout(State(_): State<AppState>,
                    Path(layout): Path<String>
 ) -> impl IntoResponse {
     let html = match layout.as_str() {

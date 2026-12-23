@@ -114,7 +114,7 @@ pub async fn handle_ani_list_image(Path((id, url)) : Path<(u32, String)>
         return cached_response;
     }
 
-    let (image_path, extension) = match get_ani_list_image_path_from_url(id, &url) {
+    let (image_path, _) = match get_ani_list_image_path_from_url(id, &url) {
         Some(val) => val,
         None => {
             return (StatusCode::NOT_FOUND, "Could not parse AniList url").into_response();
